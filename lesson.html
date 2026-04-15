@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi — Learn2Build</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <!-- Theme applied before styles to prevent flash -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('l2b-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg l2b-navbar sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="index.html">
+        🚀 <span style="color:var(--accent-purple)">Learn</span>2Build
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLesson"
+        style="border-color:var(--border)">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navLesson">
+        <ul class="navbar-nav me-auto ms-3 align-items-center gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">← Dashboard</a>
+          </li>
+          <li class="nav-item" id="nav-challenge-item"></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <!-- Progress pill -->
+          <div id="nav-progress-pill"
+            style="font-size:.72rem;font-weight:700;background:var(--primary-soft);
+                   color:var(--accent-purple);padding:4px 12px;border-radius:99px;
+                   border:1px solid var(--section-badge-border);white-space:nowrap">
+            0 / 50
+          </div>
+          <!-- Theme toggle -->
+          <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle theme">☀️</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       PAGE LAYOUT
+  ══════════════════════════════════════════ -->
+  <div class="container-fluid px-4 py-4" style="max-width:1400px;margin:0 auto">
+
+    <!-- Top bar: breadcrumb + progress -->
+    <div class="lesson-topbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <a href="dashboard.html"
+           style="font-size:.75rem;color:var(--text-muted);text-decoration:none;
+                  display:flex;align-items:center;gap:4px">
+          📚 Dashboard
+        </a>
+        <span style="color:var(--text-faint);font-size:.75rem">/</span>
+        <span class="lesson-meta" id="lesson-id">Materi 1 dari 50</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="progress-track" style="width:160px">
+            <div class="progress-fill" id="progress-bar" style="width:0%"></div>
+          </div>
+          <span style="font-size:.72rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace"
+                id="progress-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN ROW -->
+    <div class="row g-4">
+
+      <!-- ══ LEFT COLUMN: Content + 3 Sections ══ -->
+      <div class="col-lg-8">
+
+        <!-- ┌─────────────────────────────────┐
+             │  0. LESSON TITLE & THEORY       │
+             └─────────────────────────────────┘ -->
+        <div class="lesson-content-box animate-fade">
+          <!-- Lesson badge -->
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:.85rem;flex-wrap:wrap">
+            <span class="section-badge" id="lesson-badge">Materi 01</span>
+            <span style="color:var(--text-muted);font-size:.78rem" id="lesson-category-tag"></span>
+          </div>
+          <h2 id="lesson-title">Memuat...</h2>
+          <hr style="border-color:var(--border);margin:.9rem 0">
+          <div id="lesson-content" style="color:var(--text-secondary);font-size:.93rem;line-height:1.85"></div>
+        </div>
+
+        <!-- ┌─────────────────────────────────┐
+             │  SECTION 1: CONTOH KODE         │
+             └─────────────────────────────────┘ -->
+        <div class="section-block animate-fade" style="--delay:.1s">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:rgba(67,97,238,.15);color:var(--primary)">1</div>
+            <div>
+              <div class="section-block-title">📖 Contoh Kode</div>
+            </div>
+            <div class="section-block-actions">
+              <button class="btn-sm-tool" onclick="copyExampleCode()" id="btn-copy-example"
+                      title="Salin kode contoh ke clipboard">
+                📋 Copy
+              </button>
+              <button class="btn-sm-tool" onclick="useExampleInEditor()" id="btn-use-example"
+                      title="Gunakan kode ini di editor kamu">
+                ✏️ Gunakan di Editor
+              </button>
+            </div>
+          </div>
+          <!-- VSCode tip inside example -->
+          <div class="vscode-tip">
+            <span>💡</span>
+            <span>
+              <strong>Tips:</strong> Kamu bisa <strong>copy</strong> kode ini dan buka di
+              <strong>VS Code</strong> untuk pengalaman coding yang lebih nyaman
+              dengan syntax highlighting dan auto-complete.
+            </span>
+          </div>
+          <div class="section-block-body">
+            <div class="panel-header">
+              <div class="panel-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <span id="example-filename">contoh.html</span>
+            </div>
+            <pre id="example-code-display" class="example-code-display"></pre>
+          </div>
+        </div>
+
+        <!-- ┌─────────────────────────────────┐
+             │  SECTION 2: EDITOR KAMU         │
+             └─────────────────────────────────┘ -->
+        <div class="section-block animate-fade" style="--delay:.2s">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:rgba(6,214,160,.12);color:var(--success)">2</div>
+            <div>
+              <div class="section-block-title">✏️ Editor Kamu</div>
+            </div>
+            <div class="section-block-actions">
+              <button class="btn-sm-tool" onclick="resetCode()" id="btn-reset-code"
+                      title="Reset ke kode contoh">
+                🔄 Reset
+              </button>
+              <button class="btn-sm-tool" onclick="clearEditor()" id="btn-clear-code"
+                      title="Kosongkan editor">
+                🗑 Hapus
+              </button>
+            </div>
+          </div>
+          <div class="editor-toolbar">
+            <div class="editor-toolbar-left">
+              <div class="panel-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <span style="font-size:.75rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace">
+                editor.html
+              </span>
+            </div>
+            <div class="editor-toolbar-right">
+              <button class="btn-sm-tool primary-tool" onclick="runCode()" id="btn-run-code">
+                ▶ Run Code
+              </button>
+            </div>
+          </div>
+          <div class="section-block-body">
+            <textarea
+              id="code-editor"
+              class="code-editor-textarea"
+              spellcheck="false"
+              placeholder="Tulis kode HTML kamu di sini, lalu klik ▶ Run Code..."
+              style="min-height:300px"></textarea>
+          </div>
+        </div>
+
+        <!-- ┌─────────────────────────────────┐
+             │  SECTION 3: PREVIEW             │
+             └─────────────────────────────────┘ -->
+        <div class="section-block animate-fade" style="--delay:.3s">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:rgba(247,37,133,.12);color:#f472b6">3</div>
+            <div>
+              <div class="section-block-title">👁️ Preview</div>
+            </div>
+            <div class="section-block-actions">
+              <button class="btn-sm-tool" onclick="runCode()" id="btn-refresh-preview">
+                🔄 Refresh
+              </button>
+              <button class="btn-sm-tool" onclick="openPreviewNewTab()" id="btn-preview-newtab"
+                      title="Buka di tab baru">
+                🔗 Tab Baru
+              </button>
+            </div>
+          </div>
+          <div class="panel-header">
+            <div class="panel-dots">
+              <div class="dot red"></div>
+              <div class="dot yellow"></div>
+              <div class="dot green"></div>
+            </div>
+            <span style="font-size:.72rem;color:var(--text-muted);font-style:italic" id="preview-status">
+              Klik ▶ Run Code untuk melihat hasil
+            </span>
+          </div>
+          <div class="section-block-body">
+            <iframe id="preview-frame"
+                    class="preview-iframe"
+                    title="Preview kode HTML"
+                    style="min-height:320px"></iframe>
+          </div>
+        </div>
+
+        <!-- Navigation Prev / Next -->
+        <div style="display:flex;align-items:center;justify-content:space-between;
+                    flex-wrap:wrap;gap:10px;padding:1rem 0;
+                    border-top:1px solid var(--border);margin-top:.5rem">
+          <button class="btn-nav" onclick="navigateLesson(-1)" id="btn-prev">← Sebelumnya</button>
+          <a href="dashboard.html" class="btn-nav" id="btn-all-lessons"
+             style="font-size:.8rem">📚 Semua Materi</a>
+          <button class="btn-nav" onclick="navigateLesson(1)" id="btn-next">Berikutnya →</button>
+        </div>
+
+      </div><!-- /col-lg-8 -->
+
+      <!-- ══ RIGHT COLUMN: Sidebar ══ -->
+      <div class="col-lg-4">
+        <div style="position:sticky;top:72px;display:flex;flex-direction:column;gap:.9rem">
+
+          <!-- Challenge Card -->
+          <div class="sidebar-card" style="border-color:rgba(247,127,0,.3);background:var(--warning-soft)">
+            <div class="sidebar-label" style="color:var(--warning)">⚡ Challenge</div>
+            <p id="lesson-challenge"
+               style="color:var(--text-secondary);font-size:.87rem;line-height:1.7;margin-bottom:1rem">
+              Memuat...
+            </p>
+            <a href="#" id="btn-go-challenge"
+               class="btn-validate"
+               style="text-decoration:none;display:flex;width:100%;justify-content:center;gap:8px">
+              🏆 Kerjakan Challenge
+            </a>
+          </div>
+
+          <!-- Materi Sekitar -->
+          <div class="sidebar-card">
+            <div class="sidebar-label">📌 Materi Sekitar</div>
+            <div id="related-lessons" style="display:flex;flex-direction:column;gap:5px"></div>
+          </div>
+
+          <!-- Quick Ref -->
+          <div class="sidebar-card">
+            <div class="sidebar-label">🔗 Link Berguna</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <a href="https://developer.mozilla.org/id/docs/Web/HTML" target="_blank"
+                 class="btn-nav" style="font-size:.78rem;padding:7px 12px" id="link-mdn">
+                📘 MDN Web Docs
+              </a>
+              <a href="https://www.w3schools.com/html/" target="_blank"
+                 class="btn-nav" style="font-size:.78rem;padding:7px 12px" id="link-w3s">
+                🌐 W3Schools HTML
+              </a>
+              <a href="project.html"
+                 class="btn-nav"
+                 style="font-size:.78rem;padding:7px 12px;border-color:rgba(6,214,160,.3);color:var(--success)"
+                 id="link-project">
+                🏗️ Final Project
+              </a>
+            </div>
+          </div>
+
+          <!-- VSCode Tip Card -->
+          <div class="sidebar-card" style="padding:.9rem">
+            <div class="sidebar-label">💡 Tips Coding</div>
+            <div style="font-size:.8rem;color:var(--text-muted);line-height:1.75">
+              <p>Untuk pengalaman coding yang lebih baik, coba tulis kode di
+                <strong style="color:var(--primary)">VS Code</strong> lalu paste hasilnya ke editor di atas.</p>
+              <p style="margin-top:.5rem">Web ini berfungsi sebagai
+                <strong style="color:var(--accent-purple)">preview & pembelajaran</strong> —
+                kamu bisa tetap coding di VS Code!</p>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /col-lg-4 -->
+
+    </div><!-- /row -->
+  </div><!-- /container -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+  <script>
+    let defaultCode    = '';
+    let currentLessonId = 1;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLessonPage();
+    });
+
+    function initLessonPage() {
+      currentLessonId = getIdFromURL();
+      const lesson    = getLessonById(currentLessonId);
+      if (!lesson) {
+        document.body.innerHTML = '<div style="padding:3rem;text-align:center;color:red">Materi tidak ditemukan.</div>';
+        return;
+      }
+
+      // ── Meta
+      document.title = `Materi ${lesson.id}: ${lesson.title} — Learn2Build`;
+      document.getElementById('lesson-id').textContent   = `Materi ${lesson.id} dari ${lessons.length}`;
+      document.getElementById('lesson-badge').textContent = `Materi ${String(lesson.id).padStart(2,'0')}`;
+      document.getElementById('nav-progress-pill').textContent = `${lesson.id} / ${lessons.length}`;
+
+      // ── Content
+      document.getElementById('lesson-title').textContent = lesson.title;
+      document.getElementById('lesson-content').innerHTML =
+        lesson.content.replace(/\n/g, '<br>');
+
+      // ── Example code (Section 1)
+      document.getElementById('example-code-display').textContent = lesson.example;
+
+      // ── Editor default (Section 2) — blank by default so students type themselves
+      defaultCode = lesson.example;
+      // Pre-fill with example so they can see the reference immediately
+      document.getElementById('code-editor').value = lesson.example;
+
+      // ── Challenge
+      document.getElementById('lesson-challenge').innerHTML = lesson.challenge;
+      document.getElementById('btn-go-challenge').href      = `challenge.html?id=${currentLessonId}`;
+
+      // ── Nav challenge link
+      document.getElementById('nav-challenge-item').innerHTML =
+        `<a class="btn btn-sm ms-1"
+            href="challenge.html?id=${currentLessonId}"
+            id="nav-challenge-link"
+            style="background:var(--warning-soft);color:var(--warning);
+                   border:1px solid rgba(247,127,0,.35);border-radius:6px;
+                   font-size:.78rem;font-weight:600;padding:5px 12px;text-decoration:none">
+          ⚡ Challenge
+         </a>`;
+
+      // ── Prev / Next
+      document.getElementById('btn-prev').disabled = currentLessonId <= 1;
+      document.getElementById('btn-next').disabled = currentLessonId >= lessons.length;
+
+      // ── Progress bar
+      const pct = Math.round((currentLessonId / lessons.length) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '%';
+
+      // ── Related lessons
+      loadRelatedLessons(currentLessonId);
+
+      // ── Auto-run preview
+      setTimeout(runCode, 120);
+    }
+
+    /* ── Section 1 actions ── */
+    function copyExampleCode() {
+      const code = document.getElementById('example-code-display').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.getElementById('btn-copy-example');
+        const orig = btn.textContent;
+        btn.textContent = '✅ Disalin!';
+        btn.style.color = 'var(--success)';
+        setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 2000);
+      });
+    }
+
+    function useExampleInEditor() {
+      const code = document.getElementById('example-code-display').textContent;
+      document.getElementById('code-editor').value = code;
+      document.getElementById('code-editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      runCode();
+    }
+
+    /* ── Section 2 actions ── */
+    function resetCode() {
+      document.getElementById('code-editor').value = defaultCode;
+      runCode();
+    }
+
+    function clearEditor() {
+      document.getElementById('code-editor').value = '';
+      const doc = document.getElementById('preview-frame').contentDocument;
+      doc.open(); doc.write(''); doc.close();
+      document.getElementById('preview-status').textContent = 'Klik ▶ Run Code untuk melihat hasil';
+    }
+
+    /* ── Section 3 actions ── */
+    function openPreviewNewTab() {
+      const code = document.getElementById('code-editor').value;
+      const blob = new Blob([code], { type: 'text/html' });
+      window.open(URL.createObjectURL(blob), '_blank');
+    }
+
+    /* ── Override runCode to update status ── */
+    const _origRunCode = runCode;
+    // patch: runCode from script.js already works globally,
+    // but we need to update preview-status too
+    document.addEventListener('DOMContentLoaded', () => {
+      const origBtn = document.getElementById('btn-run-code');
+      if (origBtn) {
+        origBtn.addEventListener('click', () => {
+          document.getElementById('preview-status').textContent = 'Live preview';
+        });
+      }
+    });
+
+    /* ── Related lessons ── */
+    function loadRelatedLessons(id) {
+      const container = document.getElementById('related-lessons');
+      if (!container) return;
+      const nearby = [];
+      for (let i = Math.max(1, id - 2); i <= Math.min(lessons.length, id + 3); i++) {
+        if (i !== id) nearby.push(i);
+      }
+      container.innerHTML = nearby.map(i => {
+        const l = getLessonById(i);
+        const isNext = i > id;
+        return `<a href="lesson.html?id=${i}" class="lesson-card" id="related-${i}">
+          <div class="lesson-number"
+               style="background:var(--primary-soft);color:var(--primary)">
+            ${String(i).padStart(2,'0')}
+          </div>
+          <div class="lesson-info">
+            <div class="lesson-title">${l.title}</div>
+          </div>
+          <div class="lesson-arrow">${isNext ? '→' : '←'}</div>
+        </a>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

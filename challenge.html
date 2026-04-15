@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge — Learn2Build</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <!-- Anti-flash -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('l2b-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg l2b-navbar sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="index.html">🚀 <span style="color:var(--accent-purple)">Learn</span>2Build</a>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <div id="nav-back-lesson"></div>
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" aria-label="Ganti tema">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-4 py-4" style="max-width:1400px;margin:0 auto">
+
+    <!-- HEADER -->
+    <div style="margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)">
+      <div class="section-badge" style="margin-bottom:.5rem;background:var(--warning-soft);
+                  color:var(--warning);border-color:rgba(247,127,0,.3)">⚡ Challenge</div>
+      <h1 id="challenge-lesson-title"
+          style="font-size:1.55rem;font-weight:800;margin-bottom:.25rem;color:var(--text-primary)">
+        Memuat...
+      </h1>
+      <p style="color:var(--text-muted);font-size:.82rem">
+        Tulis kode HTML di editor, klik Run untuk preview, lalu Submit untuk validasi.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- LEFT: Editor + Preview -->
+      <div class="col-lg-8">
+
+        <!-- ┌─────────────────────────┐
+             │ CHALLENGE QUESTION      │
+             └─────────────────────────┘ -->
+        <div class="section-block animate-fade">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:var(--warning-soft);color:var(--warning)">📌</div>
+            <div class="section-block-title">Tugas Challenge</div>
+          </div>
+          <div style="padding:1.1rem 1.25rem">
+            <div id="challenge-question"
+                 style="color:var(--text-secondary);font-size:.93rem;line-height:1.75">
+              Memuat...
+            </div>
+          </div>
+        </div>
+
+        <!-- ┌──────────────────────────┐
+             │ SECTION 1: EDITOR        │
+             └──────────────────────────┘ -->
+        <div class="section-block animate-fade">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:var(--primary-soft);color:var(--primary)">1</div>
+            <div class="section-block-title">✏️ Editor Kamu</div>
+            <div class="section-block-actions">
+              <button class="btn-sm-tool" onclick="clearChallengeEditor()" id="btn-clear">🗑 Bersihkan</button>
+              <button class="btn-sm-tool" onclick="showHint()" id="btn-hint"
+                      style="color:var(--warning);border-color:rgba(247,127,0,.35)">💡 Hint</button>
+            </div>
+          </div>
+          <!-- Hint box -->
+          <div id="hint-box"
+               style="display:none;padding:10px 16px;background:var(--warning-soft);
+                      border-bottom:1px solid rgba(247,127,0,.25);font-size:.8rem;
+                      color:var(--text-muted);line-height:1.65">
+            <strong style="color:var(--warning)">💡 Hint:</strong>
+            <span id="hint-text"></span>
+          </div>
+          <div class="editor-toolbar">
+            <div class="editor-toolbar-left">
+              <div class="panel-dots">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              </div>
+              <span style="font-size:.75rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace">
+                challenge.html
+              </span>
+            </div>
+            <div class="editor-toolbar-right">
+              <button class="btn-sm-tool" onclick="runChallengeCode()" id="btn-run-ch">▶ Run</button>
+              <button class="btn-sm-tool success-tool" onclick="validateChallenge()" id="btn-submit">
+                ✅ Submit & Validasi
+              </button>
+            </div>
+          </div>
+          <textarea id="challenge-editor" class="code-editor-textarea" spellcheck="false"
+            placeholder="Tulis kode HTML kamu di sini untuk menyelesaikan challenge..."
+            style="min-height:280px"></textarea>
+        </div>
+
+        <!-- Challenge Result -->
+        <div class="challenge-result" id="challenge-result"></div>
+
+        <!-- ┌──────────────────────────┐
+             │ SECTION 2: PREVIEW       │
+             └──────────────────────────┘ -->
+        <div class="section-block animate-fade" style="margin-top:1.25rem">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:rgba(247,37,133,.1);color:#f472b6">2</div>
+            <div class="section-block-title">👁️ Preview</div>
+            <div class="section-block-actions">
+              <button class="btn-sm-tool" onclick="runChallengeCode()" id="btn-refresh-ch">🔄 Refresh</button>
+            </div>
+          </div>
+          <div class="panel-header">
+            <div class="panel-dots">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <span style="font-size:.72rem;color:var(--text-muted);font-style:italic">
+              Klik ▶ Run untuk melihat hasil
+            </span>
+          </div>
+          <iframe id="challenge-preview" class="preview-iframe"
+                  title="Preview challenge" style="min-height:280px"></iframe>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div style="display:flex;justify-content:space-between;align-items:center;
+                    padding:1rem 0;border-top:1px solid var(--border);
+                    margin-top:.5rem;flex-wrap:wrap;gap:10px">
+          <a id="btn-back-lesson" href="#" class="btn-nav">← Kembali ke Materi</a>
+          <a href="dashboard.html" class="btn-nav" id="btn-dash-ch">📚 Dashboard</a>
+          <a id="btn-next-challenge" href="#" class="btn-nav">Challenge Berikutnya →</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Info Sidebar -->
+      <div class="col-lg-4">
+        <div style="position:sticky;top:72px;display:flex;flex-direction:column;gap:.9rem">
+
+          <!-- Status -->
+          <div class="sidebar-card">
+            <div class="sidebar-label">📊 Status</div>
+            <div id="challenge-status"
+                 style="font-size:.85rem;color:var(--text-muted)">
+              Belum dicoba
+            </div>
+          </div>
+
+          <!-- Cara kerja -->
+          <div class="sidebar-card">
+            <div class="sidebar-label">📖 Cara Kerja</div>
+            <div style="font-size:.82rem;color:var(--text-muted);line-height:2.1">
+              <div>1️⃣ Baca soal challenge di atas</div>
+              <div>2️⃣ Tulis kode HTML di editor</div>
+              <div>3️⃣ Klik <strong style="color:var(--primary)">▶ Run</strong> untuk preview</div>
+              <div>4️⃣ Klik <strong style="color:var(--success)">✅ Submit</strong> untuk cek</div>
+              <div>5️⃣ Lihat hasil: ✅ Benar atau ❌ Salah</div>
+            </div>
+          </div>
+
+          <!-- Quick links -->
+          <div class="sidebar-card">
+            <div class="sidebar-label">🔗 Link Cepat</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <a id="quick-lesson"     href="#" class="btn-nav" style="font-size:.78rem;padding:7px 10px">📘 Kembali ke Materi</a>
+              <a id="quick-dashboard"  href="dashboard.html" class="btn-nav" style="font-size:.78rem;padding:7px 10px">📚 Dashboard</a>
+              <a id="quick-project"    href="project.html"   class="btn-nav" style="font-size:.78rem;padding:7px 10px">🏗️ Final Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const id     = getIdFromURL();
+      const lesson = getLessonById(id);
+      if (!lesson) return;
+
+      // Set content
+      document.getElementById('challenge-lesson-title').textContent = `Materi ${id}: ${lesson.title}`;
+      document.getElementById('challenge-question').innerHTML = lesson.challenge;
+      document.title = `Challenge ${id}: ${lesson.title} — Learn2Build`;
+
+      // Hint
+      const hint = lesson.example.split('\n')[0];
+      document.getElementById('hint-text').textContent =
+        ` Perhatikan contoh kode di halaman materi. Baris pertama contoh: ${hint}...`;
+
+      // Back link
+      const lessonLink = `lesson.html?id=${id}`;
+      document.getElementById('btn-back-lesson').href  = lessonLink;
+      document.getElementById('quick-lesson').href     = lessonLink;
+      document.getElementById('btn-next-challenge').href =
+        id < lessons.length ? `challenge.html?id=${id + 1}` : 'project.html';
+
+      // Navbar badge
+      document.getElementById('nav-back-lesson').innerHTML =
+        `<a href="${lessonLink}"
+            style="font-size:.78rem;font-weight:600;color:var(--text-muted);
+                   text-decoration:none;display:flex;align-items:center;gap:5px;
+                   padding:5px 10px;border-radius:6px;border:1px solid var(--border);
+                   background:var(--bg-card)">
+          ← Materi ${id}: ${lesson.title.substring(0,25)}${lesson.title.length > 25 ? '…' : ''}
+         </a>`;
+    });
+
+    function clearChallengeEditor() {
+      document.getElementById('challenge-editor').value = '';
+      document.getElementById('challenge-result').style.display = 'none';
+      document.getElementById('challenge-status').textContent = 'Editor dibersihkan';
+    }
+
+    function showHint() {
+      const box = document.getElementById('hint-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Update status after submit
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('btn-submit').addEventListener('click', () => {
+        setTimeout(() => {
+          const result    = document.getElementById('challenge-result');
+          const isCorrect = result.classList.contains('result-correct');
+          const statusEl  = document.getElementById('challenge-status');
+          statusEl.innerHTML = isCorrect
+            ? `<span style="color:var(--success)">✅ Berhasil diselesaikan! 🎉</span>`
+            : `<span style="color:var(--danger)">❌ Belum tepat, coba lagi!</span>`;
+        }, 120);
+      });
+    });
+  </script>
+</body>
+</html>

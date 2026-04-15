@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn2Build — Platform belajar HTML dari nol dengan 50 materi terstruktur dan interactive coding langsung di browser.">
+  <meta property="og:title" content="Learn2Build — Belajar HTML dari Nol">
+  <meta property="og:description" content="Platform interaktif belajar HTML dengan 50 materi terstruktur, coding editor langsung, dan challenges tiap materi.">
+  <!-- Anti-flash: apply saved theme before CSS renders -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('l2b-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <title>Learn2Build — Belajar HTML dari Nol</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg l2b-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        🚀 <span style="color:var(--accent-purple)">Learn</span>2Build
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+        style="border-color:var(--border)">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="#features">Fitur</a></li>
+          <li class="nav-item"><a class="nav-link" href="#syllabus">Silabus</a></li>
+          <li class="nav-item">
+            <a class="btn btn-primary btn-sm ms-2 px-3" href="dashboard.html" id="btn-nav-mulai">Mulai Belajar →</a>
+          </li>
+          <li class="nav-item ms-1">
+            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle theme">☀️</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-section" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 animate-slide">
+          <div class="hero-badge">✦ Platform Belajar HTML Gratis</div>
+          <h1 class="hero-title">Belajar Coding<br>dari Nol.</h1>
+          <p class="hero-subtitle">
+            Platform interaktif dengan <strong style="color:#a78bfa">50 materi HTML terstruktur</strong>, 
+            coding editor langsung di browser, dan challenge di setiap materi — cocok untuk pemula total.
+          </p>
+          <div class="hero-cta-group">
+            <a href="dashboard.html" class="btn-primary-xl" id="btn-mulai-belajar">🚀 Mulai Belajar Gratis</a>
+            <a href="project.html" class="btn-ghost-xl" id="btn-lihat-project">📁 Final Project</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-block">
+              <div class="stat-number">50</div>
+              <div class="stat-label">Materi</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-number">50</div>
+              <div class="stat-label">Challenges</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Project Steps</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-number">0</div>
+              <div class="stat-label">Syarat</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 animate-fade">
+          <div class="hero-code-preview">
+            <div class="code-preview-header">
+              <div class="dot red"></div>
+              <div class="dot yellow"></div>
+              <div class="dot green"></div>
+              <span class="code-filename">index.html</span>
+            </div>
+            <div class="code-preview-body">
+              <span class="cm">&lt;!-- Materi 47: Hero Section --&gt;</span><br>
+              <span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"hero"</span><span class="tag">&gt;</span><br>
+              &nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span><span class="txt">Belajar Coding</span><span class="tag">&lt;/h1&gt;</span><br>
+              &nbsp;&nbsp;<span class="tag">&lt;p&gt;</span><span class="txt">Dari nol hingga siap kerja 🚀</span><span class="tag">&lt;/p&gt;</span><br>
+              &nbsp;&nbsp;<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"dashboard.html"</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">class</span>=<span class="val">"btn btn-primary"</span><span class="tag">&gt;</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="txt">Mulai Sekarang</span><br>
+              &nbsp;&nbsp;<span class="tag">&lt;/a&gt;</span><br>
+              <span class="tag">&lt;/section&gt;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-5" style="background: linear-gradient(180deg, var(--dark) 0%, #0d1117 100%);">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Kenapa Learn2Build?</h2>
+        <p class="section-subtitle">Platform yang dirancang khusus untuk pemula yang memulai dari nol.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="l2b-card">
+          <div class="feature-icon-wrap" style="background:rgba(67,97,238,.15)">📚</div>
+          <h5 style="font-weight:700;margin-bottom:.5rem">50 Materi Terstruktur</h5>
+          <p style="color:var(--text-muted);font-size:.9rem">Dari "Apa itu HTML" hingga Landing Page Bootstrap. Kurikulum yang tersusun rapi dari dasar.</p>
+        </div>
+        <div class="l2b-card">
+          <div class="feature-icon-wrap" style="background:rgba(6,214,160,.15)">💻</div>
+          <h5 style="font-weight:700;margin-bottom:.5rem">Interactive Coding</h5>
+          <p style="color:var(--text-muted);font-size:.9rem">Editor langsung di browser. Tulis kode, klik Run, lihat hasilnya seketika. Tidak perlu setup apapun.</p>
+        </div>
+        <div class="l2b-card">
+          <div class="feature-icon-wrap" style="background:rgba(247,37,133,.15)">🏆</div>
+          <h5 style="font-weight:700;margin-bottom:.5rem">Challenge per Materi</h5>
+          <p style="color:var(--text-muted);font-size:.9rem">Setiap materi punya tantangan koding. Submit dan langsung tahu apakah kode kamu benar atau salah.</p>
+        </div>
+        <div class="l2b-card">
+          <div class="feature-icon-wrap" style="background:rgba(247,127,0,.15)">🗺️</div>
+          <h5 style="font-weight:700;margin-bottom:.5rem">Navigasi Mudah</h5>
+          <p style="color:var(--text-muted);font-size:.9rem">Navigasi Previous/Next yang smooth, progress bar, dan dashboard semua materi — selalu tahu posisimu.</p>
+        </div>
+        <div class="l2b-card">
+          <div class="feature-icon-wrap" style="background:rgba(139,92,246,.15)">🏗️</div>
+          <h5 style="font-weight:700;margin-bottom:.5rem">Final Project</h5>
+          <p style="color:var(--text-muted);font-size:.9rem">4 langkah guided project untuk membuat landing page Bootstrap yang nyata sebagai portfolio.</p>
+        </div>
+        <div class="l2b-card">
+          <div class="feature-icon-wrap" style="background:rgba(16,185,129,.15)">🆓</div>
+          <h5 style="font-weight:700;margin-bottom:.5rem">100% Gratis</h5>
+          <p style="color:var(--text-muted);font-size:.9rem">Tidak perlu login, tidak ada database, tidak ada biaya. Buka browser, langsung belajar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYLLABUS PREVIEW -->
+  <section id="syllabus" class="py-5">
+    <div class="container py-2">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Silabus 50 Materi</h2>
+        <p class="section-subtitle">Perjalanan lengkap dari zero ke hero HTML.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+          <div class="l2b-card h-100">
+            <div class="mb-2" style="color:#4361ee;font-weight:700;font-size:.8rem">📘 HTML DASAR (1–10)</div>
+            <ul style="color:var(--text-muted);font-size:.85rem;padding-left:1rem;line-height:2">
+              <li>Apa itu HTML</li>
+              <li>Struktur dasar HTML</li>
+              <li>Heading, Paragraf, Line Break</li>
+              <li>Text Formatting & Komentar</li>
+              <li>Link, Image, List</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="l2b-card h-100">
+            <div class="mb-2" style="color:#3a86ff;font-weight:700;font-size:.8rem">📗 ELEMEN & LAYOUT (11–22)</div>
+            <ul style="color:var(--text-muted);font-size:.85rem;padding-left:1rem;line-height:2">
+              <li>Table dasar & lanjutan</li>
+              <li>Div, Span, Attribute</li>
+              <li>Semantic HTML</li>
+              <li>Header, Nav, Section, Footer</li>
+              <li>Grouping Content</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="l2b-card h-100">
+            <div class="mb-2" style="color:#f77f00;font-weight:700;font-size:.8rem">📙 FORM & INPUT (24–32)</div>
+            <ul style="color:var(--text-muted);font-size:.85rem;padding-left:1rem;line-height:2">
+              <li>Form dasar & Input text</li>
+              <li>Input type lain</li>
+              <li>Button, Textarea, Label</li>
+              <li>Required & Validation</li>
+              <li>Dropdown, Checkbox & Radio</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="l2b-card h-100">
+            <div class="mb-2" style="color:#e63946;font-weight:700;font-size:.8rem">📕 MEDIA (33–37)</div>
+            <ul style="color:var(--text-muted);font-size:.85rem;padding-left:1rem;line-height:2">
+              <li>Embed Image Lanjutan</li>
+              <li>Video & Audio</li>
+              <li>Iframe & Embed YouTube</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="l2b-card h-100">
+            <div class="mb-2" style="color:#8338ec;font-weight:700;font-size:.8rem">📓 META & ASSET (38–45)</div>
+            <ul style="color:var(--text-muted);font-size:.85rem;padding-left:1rem;line-height:2">
+              <li>HTML Entities & Special Chars</li>
+              <li>Favicon & Meta Tag</li>
+              <li>Link CSS & JavaScript</li>
+              <li>Inline vs External</li>
+              <li>Struktur File Web</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="l2b-card h-100">
+            <div class="mb-2" style="color:#ff006e;font-weight:700;font-size:.8rem">🚀 PROJECT (46–50)</div>
+            <ul style="color:var(--text-muted);font-size:.85rem;padding-left:1rem;line-height:2">
+              <li>Struktur Landing Page</li>
+              <li>Hero Section & CTA</li>
+              <li>Layout Bootstrap</li>
+              <li>Mini Project Landing Page</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="dashboard.html" class="btn-primary-xl" id="btn-lihat-dashboard">Lihat Semua 50 Materi →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:var(--dark-card);border-top:1px solid var(--dark-border);padding:2rem 0;text-align:center;color:var(--text-muted);font-size:.85rem">
+    <div class="container">
+      <p style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-bottom:.5rem">
+        🚀 <span style="color:#a78bfa">Learn</span>2Build
+      </p>
+      <p>Platform belajar HTML interaktif untuk pemula. Gratis selamanya.</p>
+      <p style="margin-top:1rem">&copy; 2024 Learn2Build. Dibuat dengan ❤️ untuk para learner.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

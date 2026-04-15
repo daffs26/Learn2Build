@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Final Project Learn2Build — Buat landing page HTML Bootstrap step by step.">
+  <title>Final Project — Learn2Build</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <!-- Anti-flash -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('l2b-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg l2b-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🚀 <span style="color:var(--accent-purple)">Learn</span>2Build</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navProject"
+        style="border-color:var(--border)">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navProject">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="project.html">Final Project</a></li>
+          <li class="nav-item ms-1">
+            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" aria-label="Ganti tema">☀️</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div style="background:linear-gradient(135deg,var(--success-soft) 0%,transparent 60%);
+              border-bottom:1px solid var(--border);padding:2.25rem 0 1.75rem">
+    <div class="container">
+      <div class="section-badge"
+           style="margin-bottom:.65rem;background:var(--success-soft);
+                  color:var(--success);border-color:rgba(6,214,160,.3)">🏗️ Final Project</div>
+      <h1 class="section-title" style="font-size:1.85rem;margin-bottom:.4rem">
+        Buat Landing Page Pertamamu
+      </h1>
+      <p class="section-subtitle">4 langkah guided untuk membuat landing page HTML + Bootstrap dari nol.</p>
+    </div>
+  </div>
+
+  <div class="container py-4">
+    <div class="row g-4">
+
+      <!-- LEFT: Editor -->
+      <div class="col-lg-8">
+
+        <!-- Step Indicators -->
+        <div class="step-indicators" id="step-indicators">
+          <div class="step-indicator" id="step-0">Langkah 1</div>
+          <div class="step-indicator" id="step-1">Langkah 2</div>
+          <div class="step-indicator" id="step-2">Langkah 3</div>
+          <div class="step-indicator" id="step-3">Langkah 4</div>
+        </div>
+
+        <!-- Step Title -->
+        <div class="section-block animate-fade" style="margin-bottom:1rem">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:var(--primary-soft);color:var(--primary)">📋</div>
+            <div>
+              <div class="section-block-title" id="project-step-title">Memuat...</div>
+            </div>
+          </div>
+          <div style="padding:1rem 1.25rem">
+            <p id="project-instruction"
+               style="color:var(--text-muted);font-size:.9rem;line-height:1.75;margin:0"></p>
+          </div>
+        </div>
+
+        <!-- Section 1: Editor -->
+        <div class="section-block animate-fade">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:var(--primary-soft);color:var(--primary)">1</div>
+            <div class="section-block-title">✏️ Editor Proyek</div>
+            <div class="section-block-actions">
+              <button class="btn-sm-tool" onclick="resetCurrentStep()" id="btn-reset-proj">🔄 Reset</button>
+            </div>
+          </div>
+          <div class="editor-toolbar">
+            <div class="editor-toolbar-left">
+              <div class="panel-dots">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+              </div>
+              <span style="font-size:.75rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace">
+                project.html
+              </span>
+            </div>
+            <div class="editor-toolbar-right">
+              <button class="btn-sm-tool" onclick="runProjectCode()" id="btn-run-proj">▶ Run</button>
+              <button class="btn-sm-tool success-tool" onclick="checkProjectStep()" id="btn-check-step">
+                ✅ Cek Langkah Ini
+              </button>
+            </div>
+          </div>
+          <textarea id="project-editor" class="code-editor-textarea"
+            spellcheck="false" style="min-height:300px"
+            placeholder="Tulis kode proyek kamu di sini..."></textarea>
+        </div>
+
+        <!-- Result -->
+        <div class="challenge-result" id="project-result"></div>
+
+        <!-- Next Step Button -->
+        <div id="next-step-wrap" style="display:none;margin:1rem 0;display:flex;align-items:center;gap:12px">
+          <button class="btn-primary-xl" onclick="nextProjectStep()" id="btn-next-step"
+                  style="font-size:.85rem;padding:10px 22px">
+            Langkah Berikutnya →
+          </button>
+          <span id="project-complete-msg"
+                style="display:none;color:var(--success);font-weight:700;font-size:.9rem">
+            🎉 Proyek selesai!
+          </span>
+        </div>
+
+        <!-- Section 2: Preview -->
+        <div class="section-block animate-fade">
+          <div class="section-block-header">
+            <div class="section-block-number"
+                 style="background:rgba(247,37,133,.1);color:#f472b6">2</div>
+            <div class="section-block-title">👁️ Preview Proyek</div>
+            <div class="section-block-actions">
+              <button class="btn-sm-tool" onclick="runProjectCode()" id="btn-refresh-proj">🔄 Refresh</button>
+            </div>
+          </div>
+          <div class="panel-header">
+            <div class="panel-dots">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <span style="font-size:.72rem;color:var(--text-muted);font-style:italic">
+              Klik ▶ Run untuk melihat preview
+            </span>
+          </div>
+          <iframe id="project-preview" class="preview-iframe"
+                  title="Preview project" style="min-height:340px"></iframe>
+        </div>
+
+      </div><!-- /col-lg-8 -->
+
+      <!-- RIGHT: Sidebar -->
+      <div class="col-lg-4">
+        <div style="position:sticky;top:72px;display:flex;flex-direction:column;gap:.9rem">
+
+          <!-- Checklist -->
+          <div class="sidebar-card">
+            <div class="sidebar-label">📋 Checklist Project</div>
+            <div style="display:flex;flex-direction:column;gap:10px" id="checklist">
+              <div class="checklist-item" id="check-0">
+                <span class="check-icon">⬜</span>
+                <span>Struktur HTML dasar (DOCTYPE, head, body)</span>
+              </div>
+              <div class="checklist-item" id="check-1">
+                <span class="check-icon">⬜</span>
+                <span>Konten semantik (header, section, footer)</span>
+              </div>
+              <div class="checklist-item" id="check-2">
+                <span class="check-icon">⬜</span>
+                <span>Bootstrap CDN + tombol Bootstrap</span>
+              </div>
+              <div class="checklist-item" id="check-3">
+                <span class="check-icon">⬜</span>
+                <span>Layout Bootstrap grid (3 kolom features)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="sidebar-card">
+            <div class="sidebar-label">🎯 Skill yang Dipakai</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              <span style="background:var(--primary-soft);color:var(--accent-purple);padding:3px 9px;border-radius:99px;font-size:.73rem">HTML5</span>
+              <span style="background:var(--success-soft);color:var(--success);padding:3px 9px;border-radius:99px;font-size:.73rem">Semantic HTML</span>
+              <span style="background:rgba(247,37,133,.1);color:#f472b6;padding:3px 9px;border-radius:99px;font-size:.73rem">Bootstrap</span>
+              <span style="background:var(--warning-soft);color:var(--warning);padding:3px 9px;border-radius:99px;font-size:.73rem">Grid</span>
+              <span style="background:rgba(139,92,246,.12);color:#c084fc;padding:3px 9px;border-radius:99px;font-size:.73rem">Responsive</span>
+              <span style="background:rgba(220,38,38,.08);color:var(--danger);padding:3px 9px;border-radius:99px;font-size:.73rem">Meta Tags</span>
+            </div>
+          </div>
+
+          <!-- Tips -->
+          <div class="sidebar-card" style="padding:.9rem">
+            <div class="sidebar-label">🚀 Setelah Selesai</div>
+            <div style="font-size:.8rem;color:var(--text-muted);line-height:1.8">
+              <p>Kamu bisa <strong style="color:var(--primary)">copy kode</strong> dari editor dan simpan sebagai
+                <code>index.html</code> di VS Code!</p>
+              <p style="margin-top:.5rem">Selanjutnya, pelajari
+                <strong style="color:var(--accent-purple)">CSS & JavaScript</strong>
+                untuk membuat website yang lebih keren.</p>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /col-lg-4 -->
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="background:var(--bg-card);border-top:1px solid var(--border);
+                 padding:1.4rem 0;text-align:center;color:var(--text-muted);font-size:.8rem">
+    <div class="container">
+      <p>🚀 <strong style="color:var(--text-primary)">Learn2Build</strong> — Selesaikan proyek ini dan kamu siap membuat website sendiri!</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+  <script>
+    /* ── Inline styles for checklist ── */
+    const _style = document.createElement('style');
+    _style.textContent = `
+      .checklist-item {
+        display:flex;align-items:flex-start;gap:8px;
+        font-size:.83rem;color:var(--text-muted);line-height:1.55;transition:color .2s;
+      }
+      .checklist-item.done { color:var(--success); }
+      .checklist-item .check-icon { flex-shrink:0;font-size:1rem; }
+      #next-step-wrap { display:none; }
+    `;
+    document.head.appendChild(_style);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProjectStep(0);
+      updateStepUI(0);
+    });
+
+    function updateStepUI(step) {
+      document.querySelectorAll('[id^="step-"]').forEach((el, idx) => {
+        el.classList.remove('active', 'done');
+        if (idx < step)       el.classList.add('done');
+        else if (idx === step) el.classList.add('active');
+      });
+    }
+
+    function resetCurrentStep() {
+      loadProjectStep(currentProjectStep);
+      document.getElementById('project-result').style.display = 'none';
+      document.getElementById('next-step-wrap').style.display  = 'none';
+    }
+
+    /* patch checkProjectStep to also update checklist & next button */
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('btn-check-step').addEventListener('click', () => {
+        setTimeout(() => {
+          const result    = document.getElementById('project-result');
+          const isCorrect = result.classList.contains('result-correct');
+          if (isCorrect) {
+            const checkEl = document.getElementById(`check-${currentProjectStep}`);
+            if (checkEl) {
+              checkEl.classList.add('done');
+              checkEl.querySelector('.check-icon').textContent = '✅';
+            }
+            document.getElementById('next-step-wrap').style.display = 'flex';
+            if (currentProjectStep >= projectSteps.length - 1) {
+              document.getElementById('btn-next-step').style.display  = 'none';
+              document.getElementById('project-complete-msg').style.display = 'inline';
+            }
+          }
+        }, 150);
+      });
+    });
+
+    function nextProjectStep() {
+      if (currentProjectStep < projectSteps.length - 1) {
+        currentProjectStep++;
+        loadProjectStep(currentProjectStep);
+        updateStepUI(currentProjectStep);
+        document.getElementById('next-step-wrap').style.display  = 'none';
+        document.getElementById('project-result').style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
